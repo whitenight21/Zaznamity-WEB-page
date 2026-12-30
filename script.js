@@ -54,6 +54,7 @@ if (heroArt && matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-red
     heroArt.querySelector(".phone-frame").style.margin = "0";
   });
 }
+
 // Docs dropdown toggle
 const dropdown = document.querySelector(".nav-dropdown");
 if (dropdown) {
