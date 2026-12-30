@@ -81,7 +81,7 @@ button {
 
 .site-header .brand {
   gap: 14px;
-  font: 500 clamp(26px, 2.7vw, 38px)/1 "Space Grotesk";
+  font: 700 clamp(22px, 2.3vw, 32px)/1 "Space Grotesk";
   letter-spacing: -.025em;
   white-space: nowrap;
 }
@@ -880,7 +880,7 @@ button {
     flex-wrap: nowrap;
   }
   .site-header .brand {
-    font-size: clamp(22px, 6vw, 30px);
+    font-size: clamp(20px, 5.2vw, 26px);
     gap: 10px;
   }
   .site-header .brand img {
