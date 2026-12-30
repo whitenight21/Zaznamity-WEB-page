@@ -50,7 +50,7 @@ button {
 }
 
 .site-header {
-  height: 82px;
+  height: 105px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -72,9 +72,12 @@ button {
 }
 
 .brand img {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 600 clamp(54px, 7vw, 86px)/.99 "Space Grotesk";
+  letter-spacing: -.065em;
+  white-space: nowrap;
 }
 
 .nav-links {
