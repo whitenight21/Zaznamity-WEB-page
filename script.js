@@ -1,0 +1,56 @@
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav-links");
+menuButton.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = Number(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add("visible"), delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = lightbox.querySelector("img");
+document.querySelectorAll(".screen-card").forEach(card => {
+  card.addEventListener("click", () => {
+    lightboxImage.src = card.dataset.full;
+    lightboxImage.alt = card.querySelector("img").alt;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+});
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+}
+lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+// Gentle pointer parallax for the decorative hero artwork.
+const heroArt = document.querySelector(".hero-art");
+if (heroArt && matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroArt.addEventListener("pointermove", e => {
+    const rect = heroArt.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - .5;
+    const y = (e.clientY - rect.top) / rect.height - .5;
+    heroArt.style.setProperty("--px", `${x * 9}px`);
+    heroArt.style.setProperty("--py", `${y * 9}px`);
+    heroArt.querySelector(".phone-frame").style.marginLeft = `var(--px)`;
+    heroArt.querySelector(".phone-frame").style.marginTop = `var(--py)`;
+  });
+  heroArt.addEventListener("pointerleave", () => {
+    heroArt.querySelector(".phone-frame").style.margin = "0";
+  });
+}
