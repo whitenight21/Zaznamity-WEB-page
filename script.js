@@ -54,3 +54,23 @@ if (heroArt && matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-red
     heroArt.querySelector(".phone-frame").style.margin = "0";
   });
 }
+// Docs dropdown toggle
+const dropdown = document.querySelector(".nav-dropdown");
+if (dropdown) {
+  const toggle = dropdown.querySelector(".dropdown-toggle");
+  toggle.addEventListener("click", e => {
+    e.stopPropagation();
+    const isOpen = dropdown.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", () => {
+    dropdown.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      dropdown.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
