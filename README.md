@@ -1,6 +1,7 @@
 # Zaznamity — promotional website
 
 A responsive, animated, static landing page for the Android app **Zaznamity – Finance Tracker**.
+Live at https://whitenight21.github.io/Zaznamity-WEB-page/
 
 ## Files
 
