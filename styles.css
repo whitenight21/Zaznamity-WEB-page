@@ -4,7 +4,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 108px;
 }
 
 body {
@@ -50,11 +50,13 @@ button {
 }
 
 .site-header {
-  height: 105px;
+  min-height: 92px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 max(calc((100vw - 1180px)/2), 6%);
+  gap: 24px;
+  padding: 12px max(calc((100vw - 1180px)/2), 6%);
   border-bottom: 1px solid #ffffff12;
   position: sticky;
   top: 0;
@@ -72,18 +74,29 @@ button {
 }
 
 .brand img {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font: 600 clamp(54px, 7vw, 86px)/.99 "Space Grotesk";
-  letter-spacing: -.065em;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.site-header .brand {
+  gap: 14px;
+  font: 700 clamp(26px, 2.7vw, 38px)/1 "Space Grotesk";
+  letter-spacing: -.025em;
   white-space: nowrap;
+}
+
+.site-header .brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  flex-shrink: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 28px;
   color: #c4b9d1;
   font-size: 13px;
 }
@@ -98,6 +111,7 @@ button {
   border: 1px solid #9c68d7;
   border-radius: 30px;
   color: #fff;
+  white-space: nowrap;
 }
 
 .nav-cta span {
@@ -850,10 +864,29 @@ button {
   }
 }
 
+@media(max-width:1080px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+  .nav-links {
+    gap: 20px;
+  }
+}
+
 @media(max-width:800px) {
   .site-header {
-    padding: 0 6%;
-    height: 72px;
+    padding: 12px 6%;
+    min-height: 72px;
+    flex-wrap: nowrap;
+  }
+  .site-header .brand {
+    font-size: clamp(22px, 6vw, 30px);
+    gap: 10px;
+  }
+  .site-header .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
   }
   .menu-toggle {
     display: block;
@@ -861,7 +894,7 @@ button {
   .nav-links {
     display: none;
     position: absolute;
-    top: 71px;
+    top: 100%;
     left: 0;
     right: 0;
     padding: 22px 6%;
@@ -1075,7 +1108,7 @@ button {
   top: calc(100% + 12px);
   left: 50%;
   transform: translateX(-50%) translateY(-6px);
-  min-width: 205px;
+  min-width: 235px;
   padding: 8px;
   border: 1px solid #ffffff1c;
   border-radius: 14px;
@@ -1176,18 +1209,6 @@ button {
   line-height: 1.75;
 }
 
-/* Footer links */
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.footer-links a:hover {
-  color: #fff;
-}
-
 @media(max-width:800px) {
   .nav-dropdown {
     flex-direction: column;
@@ -1210,8 +1231,5 @@ button {
   }
   .about-panel {
     padding: 34px 26px;
-  }
-  .footer-links {
-    justify-content: center;
   }
 }
