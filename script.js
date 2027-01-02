@@ -46,10 +46,12 @@ document.addEventListener("DOMContentLoaded", handleHashReveal);
 
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox.querySelector("img");
-document.querySelectorAll(".screen-card").forEach(card => {
+document.querySelectorAll(".screen-card, .card-media").forEach(card => {
   card.addEventListener("click", () => {
-    lightboxImage.src = card.dataset.full;
-    lightboxImage.alt = card.querySelector("img").alt;
+    const fullSrc = card.dataset.full || card.querySelector("img")?.src;
+    if (!fullSrc) return;
+    lightboxImage.src = fullSrc;
+    lightboxImage.alt = card.querySelector("img")?.alt || "Expanded app screenshot";
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
   });
