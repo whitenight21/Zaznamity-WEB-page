@@ -17,8 +17,32 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.08 });
+
+function revealTargetAndNeighbors(target) {
+  if (!target) return;
+  target.classList.add("visible");
+  const parentGrid = target.closest(".feature-grid");
+  if (parentGrid) {
+    parentGrid.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  }
+}
+
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// Immediately reveal anchor targets (and feature cards) on direct hash navigation.
+function handleHashReveal() {
+  if (!location.hash) return;
+  const target = document.querySelector(location.hash);
+  if (target) {
+    revealTargetAndNeighbors(target);
+    if (target.classList.contains("reveal")) {
+      target.classList.add("visible");
+    }
+  }
+}
+window.addEventListener("hashchange", handleHashReveal);
+document.addEventListener("DOMContentLoaded", handleHashReveal);
 
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox.querySelector("img");
